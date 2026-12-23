@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Guild Rally
+## Notes: Request dungeon runs and quest groups in your guild, sign up, and see what each group still needs.
+## Author: Taco Publishings
+## Version: 0.1.2
+## Category: Guild
+## IconTexture: Interface\AddOns\GuildRally\Icon.tga
+## SavedVariables: GuildRallyDB
+## AddonCompartmentFunc: GuildRally_OnAddonCompartmentClick
+
+Data.lua
+Core.lua
+Store.lua
+Comm.lua
+Actions.lua
+UI.lua
+Minimap.lua
