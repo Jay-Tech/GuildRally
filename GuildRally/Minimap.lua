@@ -30,7 +30,10 @@ local function OptionsMenu(owner)
 			ns.UI.OpenForm()
 		end)
 		root:CreateButton("Request a quest group", function()
-			ns.UI.OpenForm(nil, true)
+			ns.UI.OpenForm(nil, "quest")
+		end)
+		root:CreateButton("Create a guild event", function()
+			ns.UI.OpenForm(nil, "event")
 		end)
 		root:CreateDivider()
 		local function Option(label, key, apply)
@@ -136,8 +139,8 @@ SlashCmdList["GUILDRALLY"] = function(text)
 		ns.UI.Toggle()
 	elseif command == "new" then
 		ns.UI.OpenForm()
-	elseif command == "quest" then
-		ns.UI.OpenForm(nil, true)
+	elseif command == "quest" or command == "event" then
+		ns.UI.OpenForm(nil, command)
 	elseif command == "minimap" then
 		ns.settings.minimap = not ns.settings.minimap
 		Map.Update()
@@ -145,6 +148,6 @@ SlashCmdList["GUILDRALLY"] = function(text)
 	elseif command == "sync" then
 		ns.Print(ns.Comm.Hello(false) and "Asked your guild for the latest runs." or "Synced less than a minute ago, or your guild hasn't loaded yet.")
 	else
-		ns.Print("/rally opens the window. Also: /rally new, /rally quest, /rally minimap, /rally sync")
+		ns.Print("/rally opens the window. Also: /rally new, /rally quest, /rally event, /rally minimap, /rally sync")
 	end
 end

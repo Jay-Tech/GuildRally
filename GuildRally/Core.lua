@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.version = "0.2.0"
+ns.version = "0.3.0"
 ns.ICON = "Interface\\AddOns\\GuildRally\\Icon.tga"
 
 -- Events ---------------------------------------------------------------------

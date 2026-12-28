@@ -219,10 +219,12 @@ function Actions.AnnounceText(run)
 	local levels = ""
 	if Store.IsQuest(run) then
 		levels = run.questLevel > 0 and (" (level %d quest)"):format(run.questLevel) or " (quest)"
+	elseif Store.IsEvent(run) then
+		levels = " (guild event)"
 	elseif ns.DUNGEON[run.dungeon] then
 		levels = (" (%d-%d)"):format(Store.Levels(run))
 	end
-	local need = Store.NeedText(Store.Lineup(run))
+	local need = Store.NeedSentence(run, "Need")
 	local when = Store.WhenText(run)
 	-- Everyone's clock differs, so guild chat gets a duration instead of a time.
 	if run.start > ns.Now() then
@@ -238,7 +240,7 @@ function Actions.AnnounceText(run)
 		when = when:lower()
 	end
 	return ("[Guild Rally] %s%s, %s. %s"):format(Store.Title(run), levels, when,
-		need and ("Need " .. need .. ". Whisper me or sign up with /rally.") or "Group is full.")
+		need and (need .. " Whisper me or sign up with /rally.") or "Group is full.")
 end
 
 function Actions.Announce(run)
@@ -259,15 +261,13 @@ function Actions.OnRunChanged(run, before, isNew)
 	local now = ns.Now()
 	if isNew then
 		if run.status == "O" and now - run.created < FRESH_SECONDS and ns.settings.notify and Store.FitsLevel(run) then
-			local need = Store.NeedText(Store.Lineup(run))
 			-- the leader's own sign-up arrives a moment later, so name the role counts from then
 			C_Timer.After(2, function()
 				local current = ns.runs[run.id]
 				if current and current.status == "O" then
-					need = Store.NeedText(Store.Lineup(current))
 					Alert(("%s %s %s (%s). %s"):format(current.leaderName,
-						Store.IsQuest(current) and "wants a group for the quest" or "wants to run", Link(current), Store.WhenText(current):lower(),
-						need and ("Needs " .. need .. ".") or "Full."), true)
+						Store.IsQuest(current) and "wants a group for the quest" or Store.IsEvent(current) and "is hosting a guild event:" or "wants to run", Link(current), Store.WhenText(current):lower(),
+						Store.NeedSentence(current, "Needs") or "Full."), true)
 				end
 			end)
 		end

@@ -24,7 +24,7 @@
    - **Class:** Addons. **Category:** Guild, plus a group/dungeon category if offered
    - **Description:** see below, with your screenshots
    - **License:** MIT matches the included LICENSE.txt. Pick another if you like, but change that file too
-3. Click **Create**, open **Files**, click **Add File** and upload `GuildRally-0.2.0.zip`.
+3. Click **Create**, open **Files**, click **Add File** and upload `GuildRally-0.3.0.zip`.
    - **Game version:** WoW Forever 1.60.1
    - **Release type:** Beta until your guild has used it for a while
    - **Changelog:** paste CHANGELOG.md
@@ -40,10 +40,10 @@ Raise the version in both `GuildRally.toc` and `Core.lua`, add to the changelog,
 ---
 
 ## Summary (paste)
-Request dungeon runs and quest groups in your guild. Members sign up by role, and everyone sees who's in and what's still needed.
+Request dungeon runs, quest groups and guild events. Members sign up by role, and everyone sees who's in and what's still needed.
 
 ## Description (paste)
-**Guild Rally is a shared request board for your guild, inside WoW Forever.** Post a dungeon or quest, let guildmates sign up, and see at a glance which spots are still open.
+**Guild Rally is a shared request board for your guild, inside WoW Forever.** Post a dungeon, quest or event, let guildmates sign up, and see at a glance which spots are still open.
 
 ### Dungeon runs
 - Covers WoW Forever's dungeons and wings, including the nine new ones, with the ones for your level listed first
@@ -54,6 +54,10 @@ Request dungeon runs and quest groups in your guild. Members sign up by role, an
 - Pick a quest from your quest log or type any name
 - Guildmates see whether they have the quest
 - Take anyone, or ask for specific roles
+
+### Guild events
+- Name it anything: a raid, a world boss, a fishing contest
+- Up to 40 sign-ups, open to everyone or by role
 
 ### Sign-ups
 - See everyone who has signed up, with class, level and role, and a clear "Still needed" line
@@ -72,5 +76,6 @@ Request dungeon runs and quest groups in your guild. Members sign up by role, an
 - `/rally` - open or close the window
 - `/rally new` - request a dungeon run
 - `/rally quest` - request a quest group
+- `/rally event` - create a guild event
 - `/rally minimap` - show or hide the minimap button
 - `/rally sync` - ask the guild for the latest requests

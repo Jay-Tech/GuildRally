@@ -1,3 +1,6 @@
+# 0.3.0 (beta)
+- New request type: Guild Event. Type any name, pick a time, and members sign up.
+
 # 0.2.0 (beta)
 - Groups can now have up to 40 players, for raids (was 10).
 - No more separate limits on tanks, healers and DPS.

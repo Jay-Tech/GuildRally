@@ -42,6 +42,7 @@ ns.DUNGEONS = {
 }
 
 ns.QUEST = "QUEST" -- the "dungeon" of a quest group; the quest itself is in questID/questLevel/questName
+ns.EVENT = "EVENT" -- the "dungeon" of a guild event; its name is in questName
 
 ns.DUNGEON = {}
 for _, d in ipairs(ns.DUNGEONS) do

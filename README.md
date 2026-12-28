@@ -1,6 +1,6 @@
 # Guild Rally
 
-A World of Warcraft: Forever addon by Taco Publishings. Request dungeon runs and quest groups in your guild, sign up by role, and see what each group still needs.
+A World of Warcraft: Forever addon by Taco Publishings. Request dungeon runs, quest groups and events in your guild, sign up by role, and see what each group still needs.
 
 ![Guild Rally](docs/screenshots/Listing.png)
 
@@ -11,6 +11,7 @@ Copy the inner `GuildRally` folder (the one with `GuildRally.toc`) into `World o
 - `/rally` - open or close the window
 - `/rally new` - request a dungeon run
 - `/rally quest` - request a quest group
+- `/rally event` - create a guild event
 - `/rally minimap` - show or hide the minimap button
 - `/rally sync` - ask the guild for the latest requests
 

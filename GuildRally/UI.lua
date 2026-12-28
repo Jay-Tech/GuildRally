@@ -90,6 +90,9 @@ local function LevelText(run)
 	if Store.IsQuest(run) then
 		return run.questLevel > 0 and ("|c%sLevel %d quest|r"):format(color, run.questLevel) or "Quest"
 	end
+	if Store.IsEvent(run) then
+		return "Guild event"
+	end
 	local low, high = Store.Levels(run)
 	return low and ("|c%sLevel %d-%d|r"):format(color, low, high) or "Dungeon"
 end
@@ -301,7 +304,7 @@ local function RefreshDetail()
 		note = state .. (note ~= "" and "   " .. note or "")
 	end
 	d.note:SetText(note)
-	d.need:SetText(need and ("|cffffd100Still needed:|r " .. need) or "|cff40c040Group is full|r")
+	d.need:SetText(need and Store.IsEvent(run) and run.any > 0 and ("|cffffd100Open spots:|r " .. lineup.missing) or need and ("|cffffd100Still needed:|r " .. need) or "|cff40c040Group is full|r")
 	RefreshSlots(run, lineup)
 	local anyRole = run.any > 0
 	d.joinAny:SetShown(anyRole and not mine)
@@ -417,12 +420,16 @@ StaticPopupDialogs["GUILDRALLY_CANCEL"] = {
 }
 
 -- Values for a fresh request of one kind.
-local function SetKind(quest)
-	form.dungeon = quest and ns.QUEST or nil
+local function AnySize()
+	return form.dungeon == ns.EVENT and ns.MAX_GROUP or 5
+end
+
+local function SetKind(kind)
+	form.dungeon = kind == "quest" and ns.QUEST or kind == "event" and ns.EVENT or nil
 	form.questID, form.questLevel, form.questName = 0, 0, ""
 	form.tank, form.healer, form.dps, form.any = 1, 1, 3, 0
-	if quest then
-		form.tank, form.healer, form.dps, form.any = 0, 0, 0, 5
+	if form.dungeon then
+		form.tank, form.healer, form.dps, form.any = 0, 0, 0, AnySize()
 	end
 end
 
@@ -430,7 +437,7 @@ local function SetByRole(on)
 	if on then
 		form.tank, form.healer, form.dps, form.any = 1, 1, 3, 0
 	else
-		form.tank, form.healer, form.dps, form.any = 0, 0, 0, 5
+		form.tank, form.healer, form.dps, form.any = 0, 0, 0, AnySize()
 	end
 end
 
@@ -626,16 +633,17 @@ local function BuildForm()
 
 	Label("Type", -48)
 	f.kind = {}
-	for i, kind in ipairs({ "Dungeon", "Quest" }) do
-		local b = Button(f, kind, 141, function()
-			local quest = kind == "Quest"
-			if quest ~= (form.dungeon == ns.QUEST) then
-				SetKind(quest)
+	for i, entry in ipairs({ { "dungeon", "Dungeon" }, { "quest", "Quest" }, { "event", "Guild Event" } }) do
+		local kind = entry[1]
+		local b = Button(f, entry[2], 92, function()
+			if kind ~= Store.Kind(form) then
+				SetKind(kind)
 				f.quest:SetText("")
 				UI.Refresh()
 			end
 		end)
-		b:SetPoint("TOPLEFT", 110 + (i - 1) * 147, -42)
+		b:SetPoint("TOPLEFT", 110 + (i - 1) * 98, -42)
+		b.label = entry[2]
 		f.kind[kind] = b
 	end
 
@@ -657,7 +665,10 @@ local function BuildForm()
 			UI.Refresh()
 		end
 	end)
-	Tooltip(f.quest, "Quest name", "Type a name, or pick one from your quest log. Picking it also shows guildmates whether they have the quest.")
+	Tooltip(f.quest, "Name", function()
+		return form and form.dungeon == ns.EVENT and "Anything you like: a raid, a world boss, a fishing contest..."
+			or "Type a name, or pick one from your quest log. Picking it also shows guildmates whether they have the quest."
+	end)
 	f.log = CreateFrame("DropdownButton", nil, f, "WowStyle1DropdownTemplate")
 	f.log:SetPoint("TOPLEFT", 308, -80)
 	f.log:SetWidth(94)
@@ -735,18 +746,21 @@ local function RefreshForm()
 	f.title:SetText(form.editing and "Edit your request" or "New request")
 	local d = ns.DUNGEON[form.dungeon or ""]
 	local quest = form.dungeon == ns.QUEST
-	local named = quest and Store.CleanNote(form.questName) ~= ""
+	local event = form.dungeon == ns.EVENT
+	local byName = quest or event
+	local named = byName and Store.CleanNote(form.questName) ~= ""
 	for kind, b in pairs(f.kind) do
-		local on = (kind == "Quest") == quest
-		b:SetText(on and ("|cff40ff40" .. kind .. "|r") or kind)
+		local on = kind == Store.Kind(form)
+		b:SetText(on and ("|cff40ff40" .. b.label .. "|r") or b.label)
 		b:SetEnabled(on or not form.editing)
 	end
-	f.what:SetText(quest and "Quest" or "Dungeon")
-	f.dungeon:SetShown(not quest)
-	f.quest:SetShown(quest)
+	f.what:SetText(quest and "Quest" or event and "Event" or "Dungeon")
+	f.dungeon:SetShown(not byName)
+	f.quest:SetShown(byName)
+	f.quest:SetWidth(event and 284 or 184)
 	f.log:SetShown(quest)
 	-- People already signed up by role (or not), so that can't change while editing.
-	f.byRole:SetShown(quest and not form.editing)
+	f.byRole:SetShown(byName and not form.editing)
 	f.byRole.Sync()
 	f.roleLabel:SetShown(form.any == 0)
 	f.dungeon:OverrideText(d and ("%s (%d-%d)"):format(d.name, d.min, d.max) or "Choose a dungeon")
@@ -775,7 +789,8 @@ local function RefreshForm()
 	f.submit:SetEnabled((d ~= nil or named) and roleFits and true or false)
 end
 
-function UI.OpenForm(run, quest)
+-- run: the request to edit, or nil for a new one of the given kind
+function UI.OpenForm(run, kind)
 	if not ns.guildKey then
 		ns.Print(IsInGuild() and "Your guild hasn't loaded yet. Try again in a few seconds." or "You need to be in a guild.")
 		return
@@ -795,7 +810,7 @@ function UI.OpenForm(run, quest)
 			end
 		end
 		form = { start = 0, role = role, note = "", announce = false }
-		SetKind(quest or ns.settings.kind == "quest")
+		SetKind(kind or ns.settings.kind)
 	end
 	UI.Show()
 	main.form.note:SetText(form.note)
@@ -855,7 +870,7 @@ local function Build()
 	main.kind:SetPoint("TOPLEFT", 216, -30)
 	main.kind:SetWidth(122)
 	main.kind:SetupMenu(function(_, root)
-		for _, entry in ipairs({ { "Everything" }, { "Dungeons", "dungeon" }, { "Quests", "quest" } }) do
+		for _, entry in ipairs({ { "Everything" }, { "Dungeons", "dungeon" }, { "Quests", "quest" }, { "Guild events", "event" } }) do
 			root:CreateRadio(entry[1], function()
 				return ns.settings.kind == entry[2]
 			end, function()

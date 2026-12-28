@@ -90,7 +90,7 @@ function Store.MergeRun(incoming)
 	if incoming.start > 0 and (incoming.start > now + MAX_AHEAD or incoming.start < created - CLOCK_SLACK) then
 		return false
 	end
-	if incoming.dungeon == ns.QUEST and incoming.questName == "" then
+	if (incoming.dungeon == ns.QUEST or incoming.dungeon == ns.EVENT) and incoming.questName == "" then
 		return false
 	end
 	local slots = CountSlots(incoming)
@@ -231,8 +231,27 @@ function Store.IsQuest(run)
 	return run.dungeon == ns.QUEST
 end
 
+function Store.IsEvent(run)
+	return run.dungeon == ns.EVENT
+end
+
+function Store.Kind(run)
+	return Store.IsQuest(run) and "quest" or Store.IsEvent(run) and "event" or "dungeon"
+end
+
+-- One sentence for chat. verb is "Need" or "Needs".
+function Store.NeedSentence(run, verb)
+	local lineup = Store.Lineup(run)
+	if lineup.missing == 0 then
+		return nil
+	elseif Store.IsEvent(run) and run.any > 0 then
+		return ("%d %s open."):format(lineup.missing, lineup.missing == 1 and "spot" or "spots")
+	end
+	return verb .. " " .. Store.NeedText(lineup) .. "."
+end
+
 function Store.Title(run)
-	if Store.IsQuest(run) then
+	if Store.IsQuest(run) or Store.IsEvent(run) then
 		return run.questName
 	end
 	local d = ns.DUNGEON[run.dungeon]
@@ -288,11 +307,11 @@ function ns.ClockText(stamp)
 end
 
 -- Open runs, soonest first.
--- kind: nil for everything, "dungeon" or "quest"
+-- kind: nil for everything, "dungeon", "quest" or "event"
 function Store.List(onlyMyLevel, kind)
 	local list = {}
 	for _, run in pairs(ns.runs) do
-		if run.status == "O" and not Store.IsExpired(run) and (not kind or (kind == "quest") == Store.IsQuest(run)) then
+		if run.status == "O" and not Store.IsExpired(run) and (not kind or kind == Store.Kind(run)) then
 			local mine = run.signups[ns.me.guid]
 			if not onlyMyLevel or Store.FitsLevel(run) or (mine and mine.status == "Y") then
 				list[#list + 1] = run
