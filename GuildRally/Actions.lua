@@ -177,11 +177,12 @@ function Actions.InviteAll(run)
 	end
 	local lineup = Store.Lineup(run)
 	local inGroup, size = GroupGUIDs()
-	if lineup.filled > 5 and IsInGroup() and not IsInRaid() and UnitIsGroupLeader("player") then
+	local raid = IsInRaid()
+	if lineup.filled > 5 and IsInGroup() and not raid and UnitIsGroupLeader("player") then
 		C_PartyInfo.ConvertToRaid()
-		size = -30 -- raid limit applies from here
+		raid = true
 	end
-	local free = (IsInRaid() and 40 or 5) - size
+	local free = (raid and ns.MAX_GROUP or 5) - size
 	local invited, offline, waiting = 0, {}, 0
 	for _, role in ipairs(ns.SLOT_ROLES) do
 		for _, s in ipairs(lineup[role]) do

@@ -492,7 +492,7 @@ local function QuestMenu(_, root)
 			end, function()
 				form.questID, form.questLevel, form.questName = q.questID, level, q.title
 				if form.any > 0 and size ~= "" then
-					form.any = math.min(q.suggestedGroup, 5)
+					form.any = math.min(q.suggestedGroup, ns.MAX_GROUP)
 				end
 				main.form.quest:SetText(q.title)
 				main.form.quest:SetCursorPosition(0)
@@ -535,6 +535,10 @@ local function WhenMenu(_, root)
 	end
 end
 
+local function Step()
+	return IsShiftKeyDown() and 5 or 1
+end
+
 local function Counter(parent, role, x)
 	local info = ns.ROLE[role]
 	local c = CreateFrame("Frame", nil, parent)
@@ -545,7 +549,8 @@ local function Counter(parent, role, x)
 	icon:SetPoint("LEFT", 0, 0)
 	icon:SetAtlas(info.atlas)
 	c.minus = Button(c, "-", 24, function()
-		form[info.field] = form[info.field] - 1
+		local n = form[info.field]
+		form[info.field] = n - math.min(Step(), n, FormTotal() - 2)
 		UI.Refresh()
 	end)
 	c.minus:SetPoint("LEFT", 23, 0)
@@ -553,7 +558,7 @@ local function Counter(parent, role, x)
 	c.value:SetWidth(28)
 	c.value:SetPoint("LEFT", 46, 0)
 	c.plus = Button(c, "+", 24, function()
-		form[info.field] = form[info.field] + 1
+		form[info.field] = form[info.field] + math.min(Step(), ns.MAX_GROUP - FormTotal())
 		UI.Refresh()
 	end)
 	c.plus:SetPoint("LEFT", 73, 0)
@@ -562,10 +567,10 @@ local function Counter(parent, role, x)
 		local n = form[info.field]
 		c.value:SetText(n)
 		c.minus:SetEnabled(n > 0 and FormTotal() > 2)
-		c.plus:SetEnabled(n < info.limit and FormTotal() < ns.MAX_GROUP)
+		c.plus:SetEnabled(FormTotal() < ns.MAX_GROUP)
 	end
-	Tooltip(c.plus, "More " .. info.plural)
-	Tooltip(c.minus, "Fewer " .. info.plural)
+	Tooltip(c.plus, "More " .. info.plural, "Shift-click for 5 at a time.")
+	Tooltip(c.minus, "Fewer " .. info.plural, "Shift-click for 5 at a time.")
 	return c
 end
 

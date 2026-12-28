@@ -2,7 +2,7 @@
 ## Title: Guild Rally
 ## Notes: Request dungeon runs and quest groups in your guild, sign up, and see what each group still needs.
 ## Author: Taco Publishings
-## Version: 0.1.2
+## Version: 0.2.0
 ## Category: Guild
 ## IconTexture: Interface\AddOns\GuildRally\Icon.tga
 ## SavedVariables: GuildRallyDB

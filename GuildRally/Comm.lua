@@ -225,8 +225,8 @@ local function OnRun(id, rev, status, dungeon, start, tank, healer, dps, any, di
 	local run = {
 		id = id, status = status, dungeon = (dungeon or ""):match("^%w+$"),
 		rev = Whole(rev, 1, 100000), start = ns.From36(start),
-		tank = Whole(tank, 0, 40), healer = Whole(healer, 0, 40), dps = Whole(dps, 0, 40),
-		any = Whole(any, 0, 40), questID = Whole(questID, 0, 10000000), questLevel = Whole(questLevel, 0, 99),
+		tank = Whole(tank, 0, ns.MAX_GROUP), healer = Whole(healer, 0, ns.MAX_GROUP), dps = Whole(dps, 0, ns.MAX_GROUP),
+		any = Whole(any, 0, ns.MAX_GROUP), questID = Whole(questID, 0, 10000000), questLevel = Whole(questLevel, 0, 99),
 		questName = ns.Store.CleanNote(questName, ns.Store.MAX_QUEST_BYTES),
 		leaderName = ns.Store.CleanName(leaderName), note = ns.Store.CleanNote(note),
 	}

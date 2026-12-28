@@ -59,12 +59,12 @@ ns.BRACKETS = {
 ns.ROLES = { "T", "H", "D" }
 ns.SLOT_ROLES = { "T", "H", "D", "A" }
 ns.ROLE = {
-	T = { name = "Tank",   plural = "tanks",   field = "tank",   atlas = "groupfinder-icon-role-micro-tank", big = "groupfinder-icon-role-large-tank", limit = 3 },
-	H = { name = "Healer", plural = "healers", field = "healer", atlas = "groupfinder-icon-role-micro-heal", big = "groupfinder-icon-role-large-heal", limit = 4 },
-	D = { name = "DPS",    plural = "DPS",     field = "dps",    atlas = "groupfinder-icon-role-micro-dps",  big = "groupfinder-icon-role-large-dps",  limit = 8 },
-	A = { name = "any role", plural = "players", field = "any", atlas = "socialqueuing-icon-group", limit = 10 },
+	T = { name = "Tank",   plural = "tanks",   field = "tank",   atlas = "groupfinder-icon-role-micro-tank", big = "groupfinder-icon-role-large-tank" },
+	H = { name = "Healer", plural = "healers", field = "healer", atlas = "groupfinder-icon-role-micro-heal", big = "groupfinder-icon-role-large-heal" },
+	D = { name = "DPS",    plural = "DPS",     field = "dps",    atlas = "groupfinder-icon-role-micro-dps",  big = "groupfinder-icon-role-large-dps" },
+	A = { name = "any role", plural = "players", field = "any", atlas = "socialqueuing-icon-group" },
 }
-ns.MAX_GROUP = 10
+ns.MAX_GROUP = 40 -- the largest raid the game allows
 
 ns.CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
 ns.CLASS_CODE = {}

@@ -13,7 +13,7 @@ local KEEP_SECONDS = 2 * 3600        -- a run disappears this long after its sta
 local MAX_AHEAD = 15 * 86400
 local CLOCK_SLACK = 300
 local MAX_RUNS = 100
-local MAX_SIGNUPS = 60
+local MAX_SIGNUPS = 200      -- per run, counting standby and people who left
 Store.MAX_NOTE_BYTES = 80
 Store.MAX_QUEST_BYTES = 60
 
@@ -94,7 +94,7 @@ function Store.MergeRun(incoming)
 		return false
 	end
 	local slots = CountSlots(incoming)
-	if slots < 1 or slots > 40 then
+	if slots < 1 or slots > ns.MAX_GROUP then
 		return false
 	end
 	incoming.leader, incoming.created = leader, created

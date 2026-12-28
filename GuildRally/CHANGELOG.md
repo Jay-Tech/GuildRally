@@ -1,3 +1,9 @@
+# 0.2.0 (beta)
+- Groups can now have up to 40 players, for raids (was 10).
+- No more separate limits on tanks, healers and DPS.
+- Shift-click + or - to change a number by 5.
+- Invite group fills a whole raid once the first player has joined.
+
 # 0.1.2 (beta)
 - The role you signed up as no longer runs into the role buttons.
 - Scroll bars only show when there is something to scroll.

@@ -24,7 +24,7 @@
    - **Class:** Addons. **Category:** Guild, plus a group/dungeon category if offered
    - **Description:** see below, with your screenshots
    - **License:** MIT matches the included LICENSE.txt. Pick another if you like, but change that file too
-3. Click **Create**, open **Files**, click **Add File** and upload `GuildRally-0.1.2.zip`.
+3. Click **Create**, open **Files**, click **Add File** and upload `GuildRally-0.2.0.zip`.
    - **Game version:** WoW Forever 1.60.1
    - **Release type:** Beta until your guild has used it for a while
    - **Changelog:** paste CHANGELOG.md
@@ -47,7 +47,7 @@ Request dungeon runs and quest groups in your guild. Members sign up by role, an
 
 ### Dungeon runs
 - Covers WoW Forever's dungeons and wings, including the nine new ones, with the ones for your level listed first
-- Set how many tanks, healers and DPS you want, including 10-player Upper Blackrock Spire
+- Set how many tanks, healers and DPS you want, for anything from a duo to a 40-player raid
 - Start now or schedule up to a week ahead, shown in each player's local time
 
 ### Quest groups
